@@ -1,0 +1,18 @@
+name: BounceCORE
+prefix: Bounce C.O.R.E
+version: ${project.version}
+main: fr.bounce.core.BounceCore
+api-version: "1.21.11"
+description: Bounce C.O.R.E - le coeur du BounceSMP
+authors: [BounceSMP]
+
+commands:
+  start:
+    description: Lance le BounceSMP (Phase 1)
+    usage: /start bouncesmp
+    permission: bouncecore.admin
+
+permissions:
+  bouncecore.admin:
+    description: Autorise /start bouncesmp
+    default: op

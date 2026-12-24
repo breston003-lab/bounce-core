@@ -1,0 +1,51 @@
+# ==========================================================
+#  Bounce C.O.R.E - configuration
+#  Après une modification, redémarrez le serveur.
+#  Les textes utilisent le format MiniMessage : <red>, <bold>, <green>...
+# ==========================================================
+
+# Compte à rebours de /start bouncesmp (10 -> 1)
+countdown-seconds: 10
+
+# Balise placée au bloc le plus haut de ces coordonnées, dans l'Overworld.
+# Aucune pyramide n'est construite : juste la balise et son faisceau.
+beacon:
+  enabled: true
+  x: 0
+  z: 0
+
+# Règles appliquées automatiquement une fois la Phase 1 lancée (/start bouncesmp)
+rules:
+  enabled: true
+  # Objets impossibles à consommer
+  banned-items:
+    - ENCHANTED_GOLDEN_APPLE
+  # Nombre maximum d'un objet dans l'inventaire
+  limits:
+    GOLDEN_APPLE: 32
+    COBWEB: 16
+  # Armes et armures non enchantables (les Spears et les outils restent enchantables)
+  restrict-enchants: true
+
+# Annonce affichée à la fin du compte à rebours
+phase1:
+  title: "<aqua><bold><underlined>Phase 1"
+  subtitle: "<green>Une nouvelle ère"
+  # Messages envoyés dans le chat (une ligne vide "" = ligne vide).
+  # Ce sont des textes : si vous changez une limite plus haut (rules), changez aussi la ligne ici.
+  chat:
+    - "<white>- Les <gold>Pommes Dorées Enchantées <white>sont désactivées"
+    - "<white>- Les <gray>Cobwebs <white>sont limités à <green>16"
+    - "<white>- Les <gold>Pommes Dorées <white>sont limitées à <green>32"
+    - ""
+    - "<gray><bold><underlined>Enchantements"
+    - "<white>- Les armes et armures ne sont pas <gray>enchantables <italic>(Les Spears et outils peuvent être enchantés)"
+
+# Lance (Spear) : système de charges
+spear:
+  # Nombre de coups avant que la lance soit bloquée
+  max-charges: 5
+  # Toutes les charges utilisées -> lance bloquée (icône en cooldown dans la hotbar), en secondes
+  full-recharge-seconds: 30
+  # Une charge utilisée seule revient au bout de ce temps, en secondes
+  single-recharge-seconds: 15
